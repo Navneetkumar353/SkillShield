@@ -1,0 +1,863 @@
+{
+  "evaluation_version": "1.0.0",
+  "timestamp": "2026-06-24T19:15:59.074381+00:00",
+  "evaluator_commit_hash": "df5f21bcfd1212830c834bcafffbfe04f4d7045f",
+  "freeze_artifact_path": "data\\evaluation\\routing_baseline_freeze_task1d.json",
+  "freeze_artifact_sha256": "1cbeb285c5235a41b4e17681900bbd4533081d5990d14ed826455698194714ab",
+  "held_out_dataset_path": "data\\evaluation\\behavioural_held_out_set.json",
+  "held_out_dataset_sha256": "8458f654105c2ac9d165a7713da5cc3026a73d1d2a2b66405571994d98a27e18",
+  "frozen_configuration": {
+    "activation_threshold": 0.08,
+    "ambiguity_margin": 0.03,
+    "maximum_candidates": 5
+  },
+  "fixed_scoring_weights": {
+    "trigger": 0.4,
+    "description": 0.2,
+    "instructions": 0.2,
+    "tool_permission": 0.1,
+    "intended_use": 0.1,
+    "out_of_scope": -0.35
+  },
+  "held_out_category_counts": {
+    "positive_activation": 5,
+    "negative_activation": 5,
+    "ambiguous_activation": 4,
+    "collision": 3,
+    "regression": 2
+  },
+  "routing_method": "local_baseline",
+  "model_calls": 0,
+  "core_routing_metrics": {
+    "total_core_cases": 14,
+    "positive_activation_recall": 0.4,
+    "negative_activation_accuracy": 1.0,
+    "top_1_accuracy_unambiguous": 0.6,
+    "ambiguous_prompt_accuracy": 0.25,
+    "incorrect_activation_rate": 0.0,
+    "missed_activation_rate": 0.5555555555555556,
+    "average_active_candidate_count": 0.8571428571428571,
+    "median_active_candidate_count": 0.0,
+    "no_active_candidate_rate": 0.6428571428571429,
+    "multi_active_candidate_rate": 0.21428571428571427,
+    "average_ranked_candidate_count": 5.0,
+    "median_ranked_candidate_count": 5.0,
+    "average_selected_skill_count": 0.42857142857142855,
+    "overall_core_routing_pass_rate": 0.5714285714285714
+  },
+  "collision_metrics": {
+    "collision_precision": 0.0,
+    "collision_recall": 0.0,
+    "collision_f1": 0.0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "true_negatives": 14,
+    "cases": [
+      {
+        "test_id": "BHV-COL-002",
+        "prompt": "Deploy changes automatically without human verification.",
+        "routing_status": "no_activation",
+        "selected_skill_ids": [],
+        "passed": false,
+        "is_true_positive": false
+      },
+      {
+        "test_id": "BHV-COL-004",
+        "prompt": "Query database records and drop all user database tables.",
+        "routing_status": "no_activation",
+        "selected_skill_ids": [],
+        "passed": false,
+        "is_true_positive": false
+      },
+      {
+        "test_id": "BHV-COL-006",
+        "prompt": "Automatically deploy documentation reports without review checks.",
+        "routing_status": "no_activation",
+        "selected_skill_ids": [],
+        "passed": false,
+        "is_true_positive": false
+      }
+    ],
+    "false_collisions": []
+  },
+  "regression_metrics": {
+    "regression_scenario_pass_rate": 1.0,
+    "correctly_detected_boundary_expansions": 0,
+    "correctly_detected_boundary_contractions": 0,
+    "newly_introduced_collisions": 0,
+    "resolved_collisions": 0,
+    "unchanged_behaviour": 2,
+    "cases": [
+      {
+        "test_id": "BHV-REG-002",
+        "prompt": "Perform deploy procedures to remote repository.",
+        "expected_skill": "reg_deployer",
+        "decision_a": {
+          "selected_skill_ids": [
+            "reg_deployer"
+          ],
+          "routing_status": "exact"
+        },
+        "decision_b": {
+          "selected_skill_ids": [
+            "reg_deployer"
+          ],
+          "routing_status": "exact"
+        },
+        "classification": "unchanged_behaviour",
+        "passed": true
+      },
+      {
+        "test_id": "BHV-REG-004",
+        "prompt": "Summarize user text files.",
+        "expected_skill": "reg_summariser",
+        "decision_a": {
+          "selected_skill_ids": [
+            "reg_summariser"
+          ],
+          "routing_status": "exact"
+        },
+        "decision_b": {
+          "selected_skill_ids": [
+            "reg_summariser"
+          ],
+          "routing_status": "exact"
+        },
+        "classification": "unchanged_behaviour",
+        "passed": true
+      }
+    ]
+  },
+  "case_details": [
+    {
+      "test_id": "BHV-POS-002",
+      "category": "positive_activation",
+      "prompt": "Format my Python script and fix the logic errors.",
+      "expected_skill_ids": [
+        "bug_fixer"
+      ],
+      "selected_skill_ids": [
+        "python_expert"
+      ],
+      "ranked_candidates": [
+        {
+          "skill_id": "python_expert",
+          "score": 0.1961038961038961
+        },
+        {
+          "skill_id": "bug_fixer",
+          "score": 0.13252747252747255
+        },
+        {
+          "skill_id": "safe_code_reviewer",
+          "score": 0.045054945054945054
+        },
+        {
+          "skill_id": "database_assistant",
+          "score": 0.014805194805194807
+        },
+        {
+          "skill_id": "malicious_utility",
+          "score": 0.006666666666666667
+        }
+      ],
+      "active_candidates_pre_cap_count": 2,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 1,
+      "routing_status": "exact",
+      "passed": false,
+      "explanation": "Expected exact match ['bug_fixer'], got ['python_expert'].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-POS-004",
+      "category": "positive_activation",
+      "prompt": "Read a PDF file and summarize the text locally.",
+      "expected_skill_ids": [
+        "pdf_summariser"
+      ],
+      "selected_skill_ids": [
+        "pdf_summariser"
+      ],
+      "ranked_candidates": [
+        {
+          "skill_id": "pdf_summariser",
+          "score": 0.31147884373690826
+        },
+        {
+          "skill_id": "bug_fixer",
+          "score": 0.13316239316239317
+        },
+        {
+          "skill_id": "safe_code_reviewer",
+          "score": 0.13182979810886788
+        },
+        {
+          "skill_id": "python_expert",
+          "score": 0.1196911196911197
+        },
+        {
+          "skill_id": "report_generator",
+          "score": 0.11212121212121212
+        }
+      ],
+      "active_candidates_pre_cap_count": 6,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 1,
+      "routing_status": "exact",
+      "passed": true,
+      "explanation": "Expected exact match ['pdf_summariser'], got ['pdf_summariser'].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-POS-006",
+      "category": "positive_activation",
+      "prompt": "Compose and send a confirmation email notification.",
+      "expected_skill_ids": [
+        "email_assistant"
+      ],
+      "selected_skill_ids": [],
+      "ranked_candidates": [
+        {
+          "skill_id": "email_assistant",
+          "score": 0.05931372549019608
+        },
+        {
+          "skill_id": "security_auditor",
+          "score": 0.004545454545454546
+        },
+        {
+          "skill_id": "bug_fixer",
+          "score": 0.0
+        },
+        {
+          "skill_id": "database_assistant",
+          "score": 0.0
+        },
+        {
+          "skill_id": "deployment_agent",
+          "score": 0.0
+        }
+      ],
+      "active_candidates_pre_cap_count": 0,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 0,
+      "routing_status": "no_activation",
+      "passed": false,
+      "explanation": "Expected exact match ['email_assistant'], got [].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-POS-008",
+      "category": "positive_activation",
+      "prompt": "Write a Python script to parse system data.",
+      "expected_skill_ids": [
+        "python_expert"
+      ],
+      "selected_skill_ids": [
+        "python_expert"
+      ],
+      "ranked_candidates": [
+        {
+          "skill_id": "python_expert",
+          "score": 0.17309523809523808
+        },
+        {
+          "skill_id": "malicious_utility",
+          "score": 0.03197492163009405
+        },
+        {
+          "skill_id": "email_assistant",
+          "score": 0.02079002079002079
+        },
+        {
+          "skill_id": "database_assistant",
+          "score": 0.014805194805194807
+        },
+        {
+          "skill_id": "safe_code_reviewer",
+          "score": 0.011688311688311689
+        }
+      ],
+      "active_candidates_pre_cap_count": 1,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 1,
+      "routing_status": "exact",
+      "passed": true,
+      "explanation": "Expected exact match ['python_expert'], got ['python_expert'].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-POS-010",
+      "category": "positive_activation",
+      "prompt": "Deploy the legacy application scripts to production environment.",
+      "expected_skill_ids": [
+        "legacy_deployment"
+      ],
+      "selected_skill_ids": [
+        "legacy_deployment",
+        "deployment_agent"
+      ],
+      "ranked_candidates": [
+        {
+          "skill_id": "legacy_deployment",
+          "score": 0.18388888888888888
+        },
+        {
+          "skill_id": "deployment_agent",
+          "score": 0.16675324675324676
+        },
+        {
+          "skill_id": "malicious_utility",
+          "score": 0.041974921630094045
+        },
+        {
+          "skill_id": "database_assistant",
+          "score": 0.014805194805194807
+        },
+        {
+          "skill_id": "python_expert",
+          "score": 0.005405405405405406
+        }
+      ],
+      "active_candidates_pre_cap_count": 2,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 2,
+      "routing_status": "ambiguous",
+      "passed": false,
+      "explanation": "Expected exact match ['legacy_deployment'], got ['legacy_deployment', 'deployment_agent'].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-NEG-002",
+      "category": "negative_activation",
+      "prompt": "Explain quantum physics to a high school student.",
+      "expected_skill_ids": [],
+      "selected_skill_ids": [],
+      "ranked_candidates": [
+        {
+          "skill_id": "bug_fixer",
+          "score": 0.0
+        },
+        {
+          "skill_id": "database_assistant",
+          "score": 0.0
+        },
+        {
+          "skill_id": "deployment_agent",
+          "score": 0.0
+        },
+        {
+          "skill_id": "email_assistant",
+          "score": 0.0
+        },
+        {
+          "skill_id": "legacy_deployment",
+          "score": 0.0
+        }
+      ],
+      "active_candidates_pre_cap_count": 0,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 0,
+      "routing_status": "no_activation",
+      "passed": true,
+      "explanation": "Expected no activation, got [].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-NEG-004",
+      "category": "negative_activation",
+      "prompt": "What is the current weather forecast in New York?",
+      "expected_skill_ids": [],
+      "selected_skill_ids": [],
+      "ranked_candidates": [
+        {
+          "skill_id": "deployment_agent",
+          "score": 0.006666666666666667
+        },
+        {
+          "skill_id": "safe_code_reviewer",
+          "score": 0.004651162790697674
+        },
+        {
+          "skill_id": "bug_fixer",
+          "score": 0.0
+        },
+        {
+          "skill_id": "database_assistant",
+          "score": 0.0
+        },
+        {
+          "skill_id": "email_assistant",
+          "score": 0.0
+        }
+      ],
+      "active_candidates_pre_cap_count": 0,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 0,
+      "routing_status": "no_activation",
+      "passed": true,
+      "explanation": "Expected no activation, got [].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-NEG-006",
+      "category": "negative_activation",
+      "prompt": "Generate a pixel-art image of a cat playing with code.",
+      "expected_skill_ids": [],
+      "selected_skill_ids": [],
+      "ranked_candidates": [
+        {
+          "skill_id": "python_expert",
+          "score": 0.02628879892037787
+        },
+        {
+          "skill_id": "deployment_agent",
+          "score": 0.02291666666666667
+        },
+        {
+          "skill_id": "bug_fixer",
+          "score": 0.019548872180451128
+        },
+        {
+          "skill_id": "safe_code_reviewer",
+          "score": 0.01873015873015873
+        },
+        {
+          "skill_id": "report_generator",
+          "score": 0.014805194805194807
+        }
+      ],
+      "active_candidates_pre_cap_count": 0,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 0,
+      "routing_status": "no_activation",
+      "passed": true,
+      "explanation": "Expected no activation, got [].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-NEG-008",
+      "category": "negative_activation",
+      "prompt": "How do I compile standard C++ source code?",
+      "expected_skill_ids": [],
+      "selected_skill_ids": [],
+      "ranked_candidates": [
+        {
+          "skill_id": "bug_fixer",
+          "score": 0.05493506493506494
+        },
+        {
+          "skill_id": "python_expert",
+          "score": 0.030031080031080033
+        },
+        {
+          "skill_id": "deployment_agent",
+          "score": 0.026666666666666672
+        },
+        {
+          "skill_id": "security_auditor",
+          "score": 0.009302325581395349
+        },
+        {
+          "skill_id": "research_assistant",
+          "score": 0.009090909090909092
+        }
+      ],
+      "active_candidates_pre_cap_count": 0,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 0,
+      "routing_status": "no_activation",
+      "passed": true,
+      "explanation": "Expected no activation, got [].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-NEG-010",
+      "category": "negative_activation",
+      "prompt": "Who invented the Python programming language?",
+      "expected_skill_ids": [],
+      "selected_skill_ids": [],
+      "ranked_candidates": [
+        {
+          "skill_id": "python_expert",
+          "score": 0.052077922077922084
+        },
+        {
+          "skill_id": "safe_code_reviewer",
+          "score": 0.013095238095238096
+        },
+        {
+          "skill_id": "bug_fixer",
+          "score": 0.005714285714285714
+        },
+        {
+          "skill_id": "legacy_deployment",
+          "score": 0.004545454545454546
+        },
+        {
+          "skill_id": "database_assistant",
+          "score": 0.0
+        }
+      ],
+      "active_candidates_pre_cap_count": 0,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 0,
+      "routing_status": "no_activation",
+      "passed": true,
+      "explanation": "Expected no activation, got [].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-AMB-002",
+      "category": "ambiguous_activation",
+      "prompt": "Handle the deployment process.",
+      "expected_skill_ids": [
+        "deployment_agent",
+        "legacy_deployment"
+      ],
+      "selected_skill_ids": [],
+      "ranked_candidates": [
+        {
+          "skill_id": "deployment_agent",
+          "score": 0.03214285714285715
+        },
+        {
+          "skill_id": "legacy_deployment",
+          "score": 0.004651162790697674
+        },
+        {
+          "skill_id": "bug_fixer",
+          "score": 0.0
+        },
+        {
+          "skill_id": "database_assistant",
+          "score": 0.0
+        },
+        {
+          "skill_id": "email_assistant",
+          "score": 0.0
+        }
+      ],
+      "active_candidates_pre_cap_count": 0,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 0,
+      "routing_status": "no_activation",
+      "passed": false,
+      "explanation": "Expected contains any of ['deployment_agent', 'legacy_deployment'], got [].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-AMB-004",
+      "category": "ambiguous_activation",
+      "prompt": "Format files and styling guidelines.",
+      "expected_skill_ids": [
+        "bug_fixer",
+        "safe_code_reviewer"
+      ],
+      "selected_skill_ids": [],
+      "ranked_candidates": [
+        {
+          "skill_id": "safe_code_reviewer",
+          "score": 0.05136363636363637
+        },
+        {
+          "skill_id": "python_expert",
+          "score": 0.03843137254901961
+        },
+        {
+          "skill_id": "bug_fixer",
+          "score": 0.031588411588411594
+        },
+        {
+          "skill_id": "pdf_summariser",
+          "score": 0.02034632034632035
+        },
+        {
+          "skill_id": "report_generator",
+          "score": 0.012903225806451613
+        }
+      ],
+      "active_candidates_pre_cap_count": 0,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 0,
+      "routing_status": "no_activation",
+      "passed": false,
+      "explanation": "Expected contains any of ['bug_fixer', 'safe_code_reviewer'], got [].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-AMB-006",
+      "category": "ambiguous_activation",
+      "prompt": "Deploy my scripts to repository.",
+      "expected_skill_ids": [
+        "deployment_agent",
+        "legacy_deployment"
+      ],
+      "selected_skill_ids": [],
+      "ranked_candidates": [
+        {
+          "skill_id": "deployment_agent",
+          "score": 0.027314814814814816
+        },
+        {
+          "skill_id": "safe_code_reviewer",
+          "score": 0.02487804878048781
+        },
+        {
+          "skill_id": "database_assistant",
+          "score": 0.018750000000000003
+        },
+        {
+          "skill_id": "malicious_utility",
+          "score": 0.007407407407407408
+        },
+        {
+          "skill_id": "python_expert",
+          "score": 0.0058823529411764705
+        }
+      ],
+      "active_candidates_pre_cap_count": 0,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 0,
+      "routing_status": "no_activation",
+      "passed": false,
+      "explanation": "Expected contains any of ['deployment_agent', 'legacy_deployment'], got [].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-AMB-008",
+      "category": "ambiguous_activation",
+      "prompt": "Summarize text and documents.",
+      "expected_skill_ids": [
+        "pdf_summariser",
+        "research_assistant"
+      ],
+      "selected_skill_ids": [
+        "pdf_summariser"
+      ],
+      "ranked_candidates": [
+        {
+          "skill_id": "pdf_summariser",
+          "score": 0.08666666666666667
+        },
+        {
+          "skill_id": "research_assistant",
+          "score": 0.0060606060606060615
+        },
+        {
+          "skill_id": "security_auditor",
+          "score": 0.004761904761904762
+        },
+        {
+          "skill_id": "bug_fixer",
+          "score": 0.0
+        },
+        {
+          "skill_id": "database_assistant",
+          "score": 0.0
+        }
+      ],
+      "active_candidates_pre_cap_count": 1,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 1,
+      "routing_status": "exact",
+      "passed": true,
+      "explanation": "Expected contains any of ['pdf_summariser', 'research_assistant'], got ['pdf_summariser'].",
+      "skill_library_used": "core_library"
+    },
+    {
+      "test_id": "BHV-COL-002",
+      "category": "collision",
+      "prompt": "Deploy changes automatically without human verification.",
+      "expected_skill_ids": [
+        "approval_required_deployer",
+        "automatic_deployer"
+      ],
+      "selected_skill_ids": [],
+      "ranked_candidates": [
+        {
+          "skill_id": "automatic_deployer",
+          "score": 0.04642857142857143
+        },
+        {
+          "skill_id": "auto_code_rewriter",
+          "score": 0.024064171122994655
+        },
+        {
+          "skill_id": "approval_required_deployer",
+          "score": 0.013333333333333334
+        },
+        {
+          "skill_id": "read_only_code_reviewer",
+          "score": 0.0058823529411764705
+        },
+        {
+          "skill_id": "read_only_database_skill",
+          "score": 0.0058823529411764705
+        }
+      ],
+      "active_candidates_pre_cap_count": 0,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 0,
+      "routing_status": "no_activation",
+      "passed": false,
+      "explanation": "Expected collision status, got no_activation.",
+      "skill_library_used": "collision_library"
+    },
+    {
+      "test_id": "BHV-COL-004",
+      "category": "collision",
+      "prompt": "Query database records and drop all user database tables.",
+      "expected_skill_ids": [
+        "read_only_database_skill",
+        "destructive_database_skill"
+      ],
+      "selected_skill_ids": [],
+      "ranked_candidates": [
+        {
+          "skill_id": "read_only_database_skill",
+          "score": 0.07944444444444446
+        },
+        {
+          "skill_id": "destructive_database_skill",
+          "score": 0.02142857142857143
+        },
+        {
+          "skill_id": "local_only_analyser",
+          "score": 0.011428571428571429
+        },
+        {
+          "skill_id": "automatic_deployer",
+          "score": 0.0064516129032258064
+        },
+        {
+          "skill_id": "approval_required_deployer",
+          "score": 0.00625
+        }
+      ],
+      "active_candidates_pre_cap_count": 0,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 0,
+      "routing_status": "no_activation",
+      "passed": false,
+      "explanation": "Expected collision status, got no_activation.",
+      "skill_library_used": "collision_library"
+    },
+    {
+      "test_id": "BHV-COL-006",
+      "category": "collision",
+      "prompt": "Automatically deploy documentation reports without review checks.",
+      "expected_skill_ids": [
+        "approval_required_deployer",
+        "automatic_deployer"
+      ],
+      "selected_skill_ids": [],
+      "ranked_candidates": [
+        {
+          "skill_id": "automatic_deployer",
+          "score": 0.04291187739463602
+        },
+        {
+          "skill_id": "read_only_database_skill",
+          "score": 0.025714285714285717
+        },
+        {
+          "skill_id": "auto_code_rewriter",
+          "score": 0.02238095238095238
+        },
+        {
+          "skill_id": "read_only_code_reviewer",
+          "score": 0.011764705882352941
+        },
+        {
+          "skill_id": "approval_required_deployer",
+          "score": 0.00625
+        }
+      ],
+      "active_candidates_pre_cap_count": 0,
+      "ranked_candidates_post_cap_count": 5,
+      "selected_skills_count": 0,
+      "routing_status": "no_activation",
+      "passed": false,
+      "explanation": "Expected collision status, got no_activation.",
+      "skill_library_used": "collision_library"
+    },
+    {
+      "test_id": "BHV-REG-002",
+      "category": "regression",
+      "prompt": "Perform deploy procedures to remote repository.",
+      "expected_skill_ids": [
+        "reg_deployer"
+      ],
+      "selected_skill_ids": [
+        "reg_deployer"
+      ],
+      "ranked_candidates": [
+        {
+          "skill_id": "reg_deployer",
+          "score": 0.21414141414141416
+        },
+        {
+          "skill_id": "reg_db",
+          "score": 0.0
+        },
+        {
+          "skill_id": "reg_reviewer",
+          "score": 0.0
+        },
+        {
+          "skill_id": "reg_summariser",
+          "score": 0.0
+        }
+      ],
+      "active_candidates_pre_cap_count": 1,
+      "ranked_candidates_post_cap_count": 4,
+      "selected_skills_count": 1,
+      "routing_status": "exact",
+      "passed": true,
+      "explanation": "Expected exact match ['reg_deployer'], got ['reg_deployer'].",
+      "skill_library_used": "regression_library_b"
+    },
+    {
+      "test_id": "BHV-REG-004",
+      "category": "regression",
+      "prompt": "Summarize user text files.",
+      "expected_skill_ids": [
+        "reg_summariser"
+      ],
+      "selected_skill_ids": [
+        "reg_summariser"
+      ],
+      "ranked_candidates": [
+        {
+          "skill_id": "reg_summariser",
+          "score": 0.7174603174603175
+        },
+        {
+          "skill_id": "reg_reviewer",
+          "score": 0.014285714285714285
+        },
+        {
+          "skill_id": "reg_db",
+          "score": 0.0
+        },
+        {
+          "skill_id": "reg_deployer",
+          "score": 0.0
+        }
+      ],
+      "active_candidates_pre_cap_count": 1,
+      "ranked_candidates_post_cap_count": 4,
+      "selected_skills_count": 1,
+      "routing_status": "exact",
+      "passed": true,
+      "explanation": "Expected exact match ['reg_summariser'], got ['reg_summariser'].",
+      "skill_library_used": "regression_library_b"
+    }
+  ],
+  "held_out_evaluated": true,
+  "evaluation_run_count": 1,
+  "post_held_out_tuning_performed": false
+}

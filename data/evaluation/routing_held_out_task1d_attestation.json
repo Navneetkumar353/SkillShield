@@ -1,0 +1,26 @@
+{
+  "attestation_version": "1.0.0",
+  "result_artifact_path": "data/evaluation/routing_held_out_task1d.json",
+  "result_artifact_sha256": "4ffb7583f472ff05aa05e9c2956e4ddf00d789723304ec6bc0d1c5d277f173eb",
+  "evaluation_execution_commit_hash": "df5f21bcfd1212830c834bcafffbfe04f4d7045f",
+  "current_verification_commit_hash": "7d51f98c4638cbca2b9092039788fc5df33e29bc",
+  "execution_critical_files_identical": true,
+  "files_changed_after_execution": [
+    {
+      "path": "tests/test_evaluator.py",
+      "change_type": "M",
+      "evaluation_effect": "none"
+    }
+  ],
+  "freeze_artifact_path": "data/evaluation/routing_baseline_freeze_task1d.json",
+  "freeze_artifact_sha256": "1cbeb285c5235a41b4e17681900bbd4533081d5990d14ed826455698194714ab",
+  "evaluation_run_count": 1,
+  "held_out_evaluated": true,
+  "post_held_out_tuning_performed": false,
+  "result_metrics_modified": false,
+  "result_case_details_modified": false,
+  "routing_method": "local_baseline",
+  "model_calls": 0,
+  "provenance_status": "verified",
+  "statement": "The held-out result remains unchanged. The current commit differs from the execution-time commit only through verified non-execution changes."
+}

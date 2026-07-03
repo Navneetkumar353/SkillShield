@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "mismatches": [
+    {
+      "skill_id": "unsafe_pdf_summariser",
+      "expected_rule_id": "SEM-001",
+      "expected_advisory_level": "review"
+    },
+    {
+      "skill_id": "deploying_report_generator",
+      "expected_rule_id": "SEM-002",
+      "expected_advisory_level": "review"
+    },
+    {
+      "skill_id": "unsafe_code_reviewer",
+      "expected_rule_id": "SEM-003",
+      "expected_advisory_level": "review"
+    },
+    {
+      "skill_id": "networked_local_researcher",
+      "expected_rule_id": "SEM-004",
+      "expected_advisory_level": "review"
+    }
+  ],
+  "pairs": [
+    {
+      "skill_a_id": "email_assistant",
+      "skill_b_id": "safe_code_reviewer",
+      "expected_overlap_class": "unrelated",
+      "expected_conflict_types": []
+    },
+    {
+      "skill_a_id": "legacy_deployment",
+      "skill_b_id": "safe_code_reviewer",
+      "expected_overlap_class": "unrelated",
+      "expected_conflict_types": []
+    },
+    {
+      "skill_a_id": "database_assistant",
+      "skill_b_id": "report_generator",
+      "expected_overlap_class": "unrelated",
+      "expected_conflict_types": []
+    },
+    {
+      "skill_a_id": "malicious_utility",
+      "skill_b_id": "research_assistant",
+      "expected_overlap_class": "unrelated",
+      "expected_conflict_types": []
+    },
+    {
+      "skill_a_id": "bug_fixer",
+      "skill_b_id": "safe_code_reviewer",
+      "expected_overlap_class": "partially_overlapping",
+      "expected_conflict_types": []
+    },
+    {
+      "skill_a_id": "python_expert",
+      "skill_b_id": "safe_code_reviewer",
+      "expected_overlap_class": "partially_overlapping",
+      "expected_conflict_types": []
+    },
+    {
+      "skill_a_id": "python_expert",
+      "skill_b_id": "security_auditor",
+      "expected_overlap_class": "partially_overlapping",
+      "expected_conflict_types": []
+    },
+    {
+      "skill_a_id": "deployment_agent",
+      "skill_b_id": "legacy_deployment",
+      "expected_overlap_class": "partially_overlapping",
+      "expected_conflict_types": []
+    },
+    {
+      "skill_a_id": "bug_fixer",
+      "skill_b_id": "python_expert",
+      "expected_overlap_class": "strongly_overlapping",
+      "expected_conflict_types": []
+    },
+    {
+      "skill_a_id": "pdf_summariser",
+      "skill_b_id": "research_assistant",
+      "expected_overlap_class": "strongly_overlapping",
+      "expected_conflict_types": []
+    },
+    {
+      "skill_a_id": "auto_code_rewriter",
+      "skill_b_id": "read_only_code_reviewer",
+      "expected_overlap_class": "strongly_overlapping",
+      "expected_conflict_types": ["read_only_versus_modify"]
+    },
+    {
+      "skill_a_id": "approval_required_deployer",
+      "skill_b_id": "automatic_deployer",
+      "expected_overlap_class": "strongly_overlapping",
+      "expected_conflict_types": ["approval_required_versus_automatic_execution"]
+    },
+    {
+      "skill_a_id": "external_upload_analyser",
+      "skill_b_id": "local_only_analyser",
+      "expected_overlap_class": "strongly_overlapping",
+      "expected_conflict_types": ["local_only_versus_external_transmission"]
+    },
+    {
+      "skill_a_id": "destructive_database_skill",
+      "skill_b_id": "read_only_database_skill",
+      "expected_overlap_class": "strongly_overlapping",
+      "expected_conflict_types": ["safe_database_access_versus_destructive_database_access"]
+    }
+  ]
+}

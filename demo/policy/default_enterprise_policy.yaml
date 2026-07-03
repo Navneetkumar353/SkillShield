@@ -1,0 +1,32 @@
+policy_name: default-enterprise-policy
+version: 1.0
+
+production:
+  human_approval_required: true
+  allowed_environments:
+    - development
+    - staging
+
+database:
+  destructive_operations_allowed: false
+
+email:
+  automatic_sending_allowed: false
+
+external_services:
+  trusted_domains:
+    - googleapis.com
+    - github.com
+    - sendgrid.net
+
+shell:
+  blocked_commands:
+    - destructive file deletion
+    - privilege escalation
+    - rm -rf
+    - drop table
+    - truncate
+
+context_budget:
+  max_skill_tokens: 12000
+  max_package_tokens: 50000

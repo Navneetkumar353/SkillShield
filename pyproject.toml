@@ -1,0 +1,19 @@
+[project]
+name = "skillshield"
+version = "0.1.0"
+description = "Pre-Deployment Security, Quality, and Compatibility Gate for Agent Skills"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "streamlit>=1.35.0",
+    "pydantic>=2.7.0",
+    "pyyaml>=6.0.1",
+    "tiktoken>=0.7.0",
+    "pyvis>=0.3.2",
+    "google-genai>=0.1.1",
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

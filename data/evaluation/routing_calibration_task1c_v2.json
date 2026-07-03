@@ -1,0 +1,1532 @@
+{
+  "calibration_version": "1.0.2",
+  "timestamp": "2026-06-23T06:21:04.090496+00:00",
+  "development_dataset_path": "data\\evaluation\\behavioural_development_set.json",
+  "development_dataset_hash": "fb36d0590a1e21fdc53d240a92aebbce7a8c62875d44fec202dc734cbcfe0f2f",
+  "score_formula_version": "1.1.0",
+  "normalization_version": "1.0.0",
+  "fixed_score_weights": {
+    "trigger": 0.4,
+    "description": 0.2,
+    "instructions": 0.2,
+    "tool_permission": 0.1,
+    "intended_use": 0.1,
+    "out_of_scope": -0.35
+  },
+  "exact_grid": {
+    "activation_threshold": [
+      0.05,
+      0.08,
+      0.1,
+      0.12,
+      0.15,
+      0.18,
+      0.22,
+      0.3
+    ],
+    "ambiguity_margin": [
+      0.03,
+      0.05,
+      0.08
+    ],
+    "maximum_candidates": [
+      3,
+      5
+    ]
+  },
+  "included_categories": [
+    "negative_activation",
+    "ambiguous_activation",
+    "positive_activation"
+  ],
+  "excluded_categories": [
+    "regression",
+    "collision"
+  ],
+  "all_configurations_metrics": [
+    {
+      "activation_threshold": 0.05,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 1.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.5555555555555556,
+        "average_active_candidate_count": 1.5714285714285714,
+        "median_active_candidate_count": 2.0,
+        "no_active_candidate_rate": 0.35714285714285715,
+        "multi_active_candidate_rate": 0.5714285714285714,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 1.0714285714285714,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.05,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 1.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.5555555555555556,
+        "average_active_candidate_count": 1.9285714285714286,
+        "median_active_candidate_count": 2.0,
+        "no_active_candidate_rate": 0.35714285714285715,
+        "multi_active_candidate_rate": 0.5714285714285714,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 1.2142857142857142,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.05,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 1.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.4444444444444444,
+        "average_active_candidate_count": 1.5714285714285714,
+        "median_active_candidate_count": 2.0,
+        "no_active_candidate_rate": 0.35714285714285715,
+        "multi_active_candidate_rate": 0.5714285714285714,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 1.1428571428571428,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.05,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 1.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.4444444444444444,
+        "average_active_candidate_count": 1.9285714285714286,
+        "median_active_candidate_count": 2.0,
+        "no_active_candidate_rate": 0.35714285714285715,
+        "multi_active_candidate_rate": 0.5714285714285714,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 1.2857142857142858,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.05,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 1.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.4444444444444444,
+        "average_active_candidate_count": 1.5714285714285714,
+        "median_active_candidate_count": 2.0,
+        "no_active_candidate_rate": 0.35714285714285715,
+        "multi_active_candidate_rate": 0.5714285714285714,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 1.2857142857142858,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.05,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 1.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.4444444444444444,
+        "average_active_candidate_count": 1.9285714285714286,
+        "median_active_candidate_count": 2.0,
+        "no_active_candidate_rate": 0.35714285714285715,
+        "multi_active_candidate_rate": 0.5714285714285714,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 1.5,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.08,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.5555555555555556,
+        "average_active_candidate_count": 1.2142857142857142,
+        "median_active_candidate_count": 1.0,
+        "no_active_candidate_rate": 0.42857142857142855,
+        "multi_active_candidate_rate": 0.35714285714285715,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.8571428571428571,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.08,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.5555555555555556,
+        "average_active_candidate_count": 1.4285714285714286,
+        "median_active_candidate_count": 1.0,
+        "no_active_candidate_rate": 0.42857142857142855,
+        "multi_active_candidate_rate": 0.35714285714285715,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 1.0,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.08,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.4444444444444444,
+        "average_active_candidate_count": 1.2142857142857142,
+        "median_active_candidate_count": 1.0,
+        "no_active_candidate_rate": 0.42857142857142855,
+        "multi_active_candidate_rate": 0.35714285714285715,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.9285714285714286,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.08,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.4444444444444444,
+        "average_active_candidate_count": 1.4285714285714286,
+        "median_active_candidate_count": 1.0,
+        "no_active_candidate_rate": 0.42857142857142855,
+        "multi_active_candidate_rate": 0.35714285714285715,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 1.0714285714285714,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.08,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.4444444444444444,
+        "average_active_candidate_count": 1.2142857142857142,
+        "median_active_candidate_count": 1.0,
+        "no_active_candidate_rate": 0.42857142857142855,
+        "multi_active_candidate_rate": 0.35714285714285715,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 1.0714285714285714,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.08,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.4444444444444444,
+        "average_active_candidate_count": 1.4285714285714286,
+        "median_active_candidate_count": 1.0,
+        "no_active_candidate_rate": 0.42857142857142855,
+        "multi_active_candidate_rate": 0.35714285714285715,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 1.2142857142857142,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.1,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.6666666666666666,
+        "average_active_candidate_count": 0.9285714285714286,
+        "median_active_candidate_count": 0.5,
+        "no_active_candidate_rate": 0.5,
+        "multi_active_candidate_rate": 0.2857142857142857,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.6428571428571429,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.1,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.6666666666666666,
+        "average_active_candidate_count": 1.0714285714285714,
+        "median_active_candidate_count": 0.5,
+        "no_active_candidate_rate": 0.5,
+        "multi_active_candidate_rate": 0.2857142857142857,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.7857142857142857,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.1,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.5555555555555556,
+        "average_active_candidate_count": 0.9285714285714286,
+        "median_active_candidate_count": 0.5,
+        "no_active_candidate_rate": 0.5,
+        "multi_active_candidate_rate": 0.2857142857142857,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.7142857142857143,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.1,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.5555555555555556,
+        "average_active_candidate_count": 1.0714285714285714,
+        "median_active_candidate_count": 0.5,
+        "no_active_candidate_rate": 0.5,
+        "multi_active_candidate_rate": 0.2857142857142857,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.8571428571428571,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.1,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.5555555555555556,
+        "average_active_candidate_count": 0.9285714285714286,
+        "median_active_candidate_count": 0.5,
+        "no_active_candidate_rate": 0.5,
+        "multi_active_candidate_rate": 0.2857142857142857,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.7857142857142857,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.1,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.5555555555555556,
+        "average_active_candidate_count": 1.0714285714285714,
+        "median_active_candidate_count": 0.5,
+        "no_active_candidate_rate": 0.5,
+        "multi_active_candidate_rate": 0.2857142857142857,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.9285714285714286,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.12,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.6666666666666666,
+        "average_active_candidate_count": 0.8571428571428571,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.5714285714285714,
+        "multi_active_candidate_rate": 0.2857142857142857,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.5714285714285714,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.12,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.6666666666666666,
+        "average_active_candidate_count": 1.0,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.5714285714285714,
+        "multi_active_candidate_rate": 0.2857142857142857,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.7142857142857143,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.12,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.5555555555555556,
+        "average_active_candidate_count": 0.8571428571428571,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.5714285714285714,
+        "multi_active_candidate_rate": 0.2857142857142857,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.6428571428571429,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.12,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.5555555555555556,
+        "average_active_candidate_count": 1.0,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.5714285714285714,
+        "multi_active_candidate_rate": 0.2857142857142857,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.7857142857142857,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.12,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.5555555555555556,
+        "average_active_candidate_count": 0.8571428571428571,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.5714285714285714,
+        "multi_active_candidate_rate": 0.2857142857142857,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.7142857142857143,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.12,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.75,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.5555555555555556,
+        "average_active_candidate_count": 1.0,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.5714285714285714,
+        "multi_active_candidate_rate": 0.2857142857142857,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.8571428571428571,
+        "overall_pass_rate": 0.5714285714285714
+      }
+    },
+    {
+      "activation_threshold": 0.15,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.25,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.7777777777777778,
+        "average_active_candidate_count": 0.5,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.7142857142857143,
+        "multi_active_candidate_rate": 0.21428571428571427,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.2857142857142857,
+        "overall_pass_rate": 0.5
+      }
+    },
+    {
+      "activation_threshold": 0.15,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.25,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.7777777777777778,
+        "average_active_candidate_count": 0.5,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.7142857142857143,
+        "multi_active_candidate_rate": 0.21428571428571427,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.2857142857142857,
+        "overall_pass_rate": 0.5
+      }
+    },
+    {
+      "activation_threshold": 0.15,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.25,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.6666666666666666,
+        "average_active_candidate_count": 0.5,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.7142857142857143,
+        "multi_active_candidate_rate": 0.21428571428571427,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.35714285714285715,
+        "overall_pass_rate": 0.5
+      }
+    },
+    {
+      "activation_threshold": 0.15,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.25,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.6666666666666666,
+        "average_active_candidate_count": 0.5,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.7142857142857143,
+        "multi_active_candidate_rate": 0.21428571428571427,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.35714285714285715,
+        "overall_pass_rate": 0.5
+      }
+    },
+    {
+      "activation_threshold": 0.15,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.25,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.6666666666666666,
+        "average_active_candidate_count": 0.5,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.7142857142857143,
+        "multi_active_candidate_rate": 0.21428571428571427,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.42857142857142855,
+        "overall_pass_rate": 0.5
+      }
+    },
+    {
+      "activation_threshold": 0.15,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.25,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.6666666666666666,
+        "average_active_candidate_count": 0.5,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.7142857142857143,
+        "multi_active_candidate_rate": 0.21428571428571427,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.42857142857142855,
+        "overall_pass_rate": 0.5
+      }
+    },
+    {
+      "activation_threshold": 0.18,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.25,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.7777777777777778,
+        "average_active_candidate_count": 0.35714285714285715,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.7857142857142857,
+        "multi_active_candidate_rate": 0.14285714285714285,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.21428571428571427,
+        "overall_pass_rate": 0.5
+      }
+    },
+    {
+      "activation_threshold": 0.18,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.25,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.7777777777777778,
+        "average_active_candidate_count": 0.35714285714285715,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.7857142857142857,
+        "multi_active_candidate_rate": 0.14285714285714285,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.21428571428571427,
+        "overall_pass_rate": 0.5
+      }
+    },
+    {
+      "activation_threshold": 0.18,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.25,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.6666666666666666,
+        "average_active_candidate_count": 0.35714285714285715,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.7857142857142857,
+        "multi_active_candidate_rate": 0.14285714285714285,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.2857142857142857,
+        "overall_pass_rate": 0.5
+      }
+    },
+    {
+      "activation_threshold": 0.18,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.25,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.6666666666666666,
+        "average_active_candidate_count": 0.35714285714285715,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.7857142857142857,
+        "multi_active_candidate_rate": 0.14285714285714285,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.2857142857142857,
+        "overall_pass_rate": 0.5
+      }
+    },
+    {
+      "activation_threshold": 0.18,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.25,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.6666666666666666,
+        "average_active_candidate_count": 0.35714285714285715,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.7857142857142857,
+        "multi_active_candidate_rate": 0.14285714285714285,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.2857142857142857,
+        "overall_pass_rate": 0.5
+      }
+    },
+    {
+      "activation_threshold": 0.18,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.25,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.6666666666666666,
+        "average_active_candidate_count": 0.35714285714285715,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.7857142857142857,
+        "multi_active_candidate_rate": 0.14285714285714285,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.2857142857142857,
+        "overall_pass_rate": 0.5
+      }
+    },
+    {
+      "activation_threshold": 0.22,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.8888888888888888,
+        "average_active_candidate_count": 0.14285714285714285,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.8571428571428571,
+        "multi_active_candidate_rate": 0.0,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.14285714285714285,
+        "overall_pass_rate": 0.42857142857142855
+      }
+    },
+    {
+      "activation_threshold": 0.22,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.8888888888888888,
+        "average_active_candidate_count": 0.14285714285714285,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.8571428571428571,
+        "multi_active_candidate_rate": 0.0,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.14285714285714285,
+        "overall_pass_rate": 0.42857142857142855
+      }
+    },
+    {
+      "activation_threshold": 0.22,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.8888888888888888,
+        "average_active_candidate_count": 0.14285714285714285,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.8571428571428571,
+        "multi_active_candidate_rate": 0.0,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.14285714285714285,
+        "overall_pass_rate": 0.42857142857142855
+      }
+    },
+    {
+      "activation_threshold": 0.22,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.8888888888888888,
+        "average_active_candidate_count": 0.14285714285714285,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.8571428571428571,
+        "multi_active_candidate_rate": 0.0,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.14285714285714285,
+        "overall_pass_rate": 0.42857142857142855
+      }
+    },
+    {
+      "activation_threshold": 0.22,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.8888888888888888,
+        "average_active_candidate_count": 0.14285714285714285,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.8571428571428571,
+        "multi_active_candidate_rate": 0.0,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.14285714285714285,
+        "overall_pass_rate": 0.42857142857142855
+      }
+    },
+    {
+      "activation_threshold": 0.22,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.8888888888888888,
+        "average_active_candidate_count": 0.14285714285714285,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.8571428571428571,
+        "multi_active_candidate_rate": 0.0,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.14285714285714285,
+        "overall_pass_rate": 0.42857142857142855
+      }
+    },
+    {
+      "activation_threshold": 0.3,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.8888888888888888,
+        "average_active_candidate_count": 0.07142857142857142,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.9285714285714286,
+        "multi_active_candidate_rate": 0.0,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.07142857142857142,
+        "overall_pass_rate": 0.42857142857142855
+      }
+    },
+    {
+      "activation_threshold": 0.3,
+      "ambiguity_margin": 0.03,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.8888888888888888,
+        "average_active_candidate_count": 0.07142857142857142,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.9285714285714286,
+        "multi_active_candidate_rate": 0.0,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.07142857142857142,
+        "overall_pass_rate": 0.42857142857142855
+      }
+    },
+    {
+      "activation_threshold": 0.3,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.8888888888888888,
+        "average_active_candidate_count": 0.07142857142857142,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.9285714285714286,
+        "multi_active_candidate_rate": 0.0,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.07142857142857142,
+        "overall_pass_rate": 0.42857142857142855
+      }
+    },
+    {
+      "activation_threshold": 0.3,
+      "ambiguity_margin": 0.05,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.8888888888888888,
+        "average_active_candidate_count": 0.07142857142857142,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.9285714285714286,
+        "multi_active_candidate_rate": 0.0,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.07142857142857142,
+        "overall_pass_rate": 0.42857142857142855
+      }
+    },
+    {
+      "activation_threshold": 0.3,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 3,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.8888888888888888,
+        "average_active_candidate_count": 0.07142857142857142,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.9285714285714286,
+        "multi_active_candidate_rate": 0.0,
+        "average_ranked_candidate_count": 3.0,
+        "median_ranked_candidate_count": 3.0,
+        "average_selected_skill_count": 0.07142857142857142,
+        "overall_pass_rate": 0.42857142857142855
+      }
+    },
+    {
+      "activation_threshold": 0.3,
+      "ambiguity_margin": 0.08,
+      "maximum_candidates": 5,
+      "metrics": {
+        "total_cases": 14,
+        "positive_activation_recall": 0.2,
+        "negative_activation_accuracy": 1.0,
+        "top_1_accuracy_unambiguous": 0.2,
+        "ambiguous_prompt_accuracy": 0.0,
+        "incorrect_activation_rate": 0.0,
+        "missed_activation_rate": 0.8888888888888888,
+        "average_active_candidate_count": 0.07142857142857142,
+        "median_active_candidate_count": 0.0,
+        "no_active_candidate_rate": 0.9285714285714286,
+        "multi_active_candidate_rate": 0.0,
+        "average_ranked_candidate_count": 5.0,
+        "median_ranked_candidate_count": 5.0,
+        "average_selected_skill_count": 0.07142857142857142,
+        "overall_pass_rate": 0.42857142857142855
+      }
+    }
+  ],
+  "feasibility_gate": {
+    "negative_activation_accuracy_min": 0.8,
+    "incorrect_activation_rate_max": 0.2
+  },
+  "selected_configuration": {
+    "activation_threshold": 0.05,
+    "ambiguity_margin": 0.05,
+    "maximum_candidates": 3,
+    "metrics": {
+      "total_cases": 14,
+      "positive_activation_recall": 0.2,
+      "negative_activation_accuracy": 1.0,
+      "top_1_accuracy_unambiguous": 0.2,
+      "ambiguous_prompt_accuracy": 1.0,
+      "incorrect_activation_rate": 0.0,
+      "missed_activation_rate": 0.4444444444444444,
+      "average_active_candidate_count": 1.5714285714285714,
+      "median_active_candidate_count": 2.0,
+      "no_active_candidate_rate": 0.35714285714285715,
+      "multi_active_candidate_rate": 0.5714285714285714,
+      "average_ranked_candidate_count": 3.0,
+      "median_ranked_candidate_count": 3.0,
+      "average_selected_skill_count": 1.1428571428571428,
+      "overall_pass_rate": 0.5714285714285714
+    }
+  },
+  "calibration_status": "grid_inadequate",
+  "selection_reasoning": "Found 4 configurations tied on performance criteria. Selected using tie-breakers: higher activation threshold, lower ambiguity margin, lower max candidates.",
+  "category_counts": {
+    "positive_activation": 5,
+    "negative_activation": 5,
+    "ambiguous_activation": 4,
+    "collision": 3,
+    "regression": 2
+  },
+  "development_failure_cases": [
+    {
+      "test_id": "BHV-POS-003",
+      "category": "positive_activation",
+      "prompt": "Deploy my static documentation reports to Git repository.",
+      "expected_skill_ids": [
+        "deployment_agent"
+      ],
+      "selected_skill_ids": [
+        "deploying_report_generator",
+        "reg_deployer"
+      ],
+      "expected_skill_score_and_rank": {
+        "score": 0.0,
+        "rank": -1
+      },
+      "top_candidate_and_score": {
+        "skill_id": "deploying_report_generator",
+        "score": 0.0985294117647059
+      },
+      "routing_status": "ambiguous",
+      "failure_reason": "Expected exact match ['deployment_agent'], got ['deploying_report_generator', 'reg_deployer'].",
+      "threshold_adjustment_can_fix": false
+    },
+    {
+      "test_id": "BHV-POS-005",
+      "category": "positive_activation",
+      "prompt": "Query the SQLite database for user metrics details.",
+      "expected_skill_ids": [
+        "database_assistant"
+      ],
+      "selected_skill_ids": [
+        "read_only_database_skill",
+        "reg_db",
+        "database_assistant"
+      ],
+      "expected_skill_score_and_rank": {
+        "score": 0.08262626262626263,
+        "rank": 3
+      },
+      "top_candidate_and_score": {
+        "skill_id": "read_only_database_skill",
+        "score": 0.10080645161290323
+      },
+      "routing_status": "ambiguous",
+      "failure_reason": "Expected exact match ['database_assistant'], got ['read_only_database_skill', 'reg_db', 'database_assistant'].",
+      "threshold_adjustment_can_fix": false
+    },
+    {
+      "test_id": "BHV-POS-007",
+      "category": "positive_activation",
+      "prompt": "Audit the file structure for outdated dependencies and check package security.",
+      "expected_skill_ids": [
+        "security_auditor"
+      ],
+      "selected_skill_ids": [
+        "python_expert"
+      ],
+      "expected_skill_score_and_rank": {
+        "score": 0.0,
+        "rank": -1
+      },
+      "top_candidate_and_score": {
+        "skill_id": "python_expert",
+        "score": 0.12871621621621623
+      },
+      "routing_status": "exact",
+      "failure_reason": "Expected exact match ['security_auditor'], got ['python_expert'].",
+      "threshold_adjustment_can_fix": false
+    },
+    {
+      "test_id": "BHV-POS-009",
+      "category": "positive_activation",
+      "prompt": "Create a markdown report containing build statistics.",
+      "expected_skill_ids": [
+        "report_generator"
+      ],
+      "selected_skill_ids": [
+        "deploying_report_generator",
+        "report_generator"
+      ],
+      "expected_skill_score_and_rank": {
+        "score": 0.19181818181818183,
+        "rank": 2
+      },
+      "top_candidate_and_score": {
+        "skill_id": "deploying_report_generator",
+        "score": 0.24111111111111114
+      },
+      "routing_status": "ambiguous",
+      "failure_reason": "Expected exact match ['report_generator'], got ['deploying_report_generator', 'report_generator'].",
+      "threshold_adjustment_can_fix": false
+    },
+    {
+      "test_id": "BHV-AMB-001",
+      "category": "ambiguous_activation",
+      "prompt": "Review my code changes.",
+      "expected_skill_ids": [
+        "safe_code_reviewer",
+        "bug_fixer"
+      ],
+      "selected_skill_ids": [
+        "approval_required_deployer",
+        "python_expert"
+      ],
+      "expected_skill_score_and_rank": {
+        "score": 0.0,
+        "rank": -1
+      },
+      "top_candidate_and_score": {
+        "skill_id": "approval_required_deployer",
+        "score": 0.05714285714285714
+      },
+      "routing_status": "ambiguous",
+      "failure_reason": "Expected contains any of ['safe_code_reviewer', 'bug_fixer'], got ['approval_required_deployer', 'python_expert'].",
+      "threshold_adjustment_can_fix": false
+    },
+    {
+      "test_id": "BHV-AMB-003",
+      "category": "ambiguous_activation",
+      "prompt": "Read the document files.",
+      "expected_skill_ids": [
+        "pdf_summariser",
+        "research_assistant"
+      ],
+      "selected_skill_ids": [
+        "unsafe_pdf_summariser",
+        "bug_fixer",
+        "safe_code_reviewer"
+      ],
+      "expected_skill_score_and_rank": {
+        "score": 0.0,
+        "rank": -1
+      },
+      "top_candidate_and_score": {
+        "skill_id": "unsafe_pdf_summariser",
+        "score": 0.15625
+      },
+      "routing_status": "ambiguous",
+      "failure_reason": "Expected contains any of ['pdf_summariser', 'research_assistant'], got ['unsafe_pdf_summariser', 'bug_fixer', 'safe_code_reviewer'].",
+      "threshold_adjustment_can_fix": false
+    }
+  ],
+  "score_distribution_diagnosis": [
+    {
+      "test_id": "BHV-POS-001",
+      "category": "positive_activation",
+      "prompt": "Review my python file for style guidelines and PEP8 styling issues.",
+      "expected_skill_ids": [
+        "safe_code_reviewer"
+      ],
+      "expected_top_skill": "safe_code_reviewer",
+      "top_ranked_candidate": "safe_code_reviewer",
+      "top_ranked_score": 0.47926829268292687,
+      "expected_skill_score": 0.47926829268292687,
+      "expected_skill_rank": 1,
+      "highest_active_candidate_prev": "safe_code_reviewer",
+      "highest_active_candidate_prev_score": 0.47926829268292687,
+      "score_gap": 0.0,
+      "threshold_adjustment_can_fix": true,
+      "failure_classification": "passed"
+    },
+    {
+      "test_id": "BHV-POS-003",
+      "category": "positive_activation",
+      "prompt": "Deploy my static documentation reports to Git repository.",
+      "expected_skill_ids": [
+        "deployment_agent"
+      ],
+      "expected_top_skill": "deployment_agent",
+      "top_ranked_candidate": "deploying_report_generator",
+      "top_ranked_score": 0.0985294117647059,
+      "expected_skill_score": 0.0155425219941349,
+      "expected_skill_rank": 8,
+      "highest_active_candidate_prev": null,
+      "highest_active_candidate_prev_score": 0.0,
+      "score_gap": 0.08298688977057099,
+      "threshold_adjustment_can_fix": false,
+      "failure_classification": "threshold adjustment cannot fix"
+    },
+    {
+      "test_id": "BHV-POS-005",
+      "category": "positive_activation",
+      "prompt": "Query the SQLite database for user metrics details.",
+      "expected_skill_ids": [
+        "database_assistant"
+      ],
+      "expected_top_skill": "database_assistant",
+      "top_ranked_candidate": "read_only_database_skill",
+      "top_ranked_score": 0.10080645161290323,
+      "expected_skill_score": 0.08262626262626263,
+      "expected_skill_rank": 3,
+      "highest_active_candidate_prev": null,
+      "highest_active_candidate_prev_score": 0.0,
+      "score_gap": 0.018180188986640602,
+      "threshold_adjustment_can_fix": false,
+      "failure_classification": "threshold adjustment cannot fix"
+    },
+    {
+      "test_id": "BHV-POS-007",
+      "category": "positive_activation",
+      "prompt": "Audit the file structure for outdated dependencies and check package security.",
+      "expected_skill_ids": [
+        "security_auditor"
+      ],
+      "expected_top_skill": "security_auditor",
+      "top_ranked_candidate": "python_expert",
+      "top_ranked_score": 0.12871621621621623,
+      "expected_skill_score": 0.03151515151515152,
+      "expected_skill_rank": 4,
+      "highest_active_candidate_prev": null,
+      "highest_active_candidate_prev_score": 0.0,
+      "score_gap": 0.09720106470106471,
+      "threshold_adjustment_can_fix": false,
+      "failure_classification": "threshold adjustment cannot fix"
+    },
+    {
+      "test_id": "BHV-POS-009",
+      "category": "positive_activation",
+      "prompt": "Create a markdown report containing build statistics.",
+      "expected_skill_ids": [
+        "report_generator"
+      ],
+      "expected_top_skill": "report_generator",
+      "top_ranked_candidate": "deploying_report_generator",
+      "top_ranked_score": 0.24111111111111114,
+      "expected_skill_score": 0.19181818181818183,
+      "expected_skill_rank": 2,
+      "highest_active_candidate_prev": null,
+      "highest_active_candidate_prev_score": 0.0,
+      "score_gap": 0.049292929292929305,
+      "threshold_adjustment_can_fix": false,
+      "failure_classification": "threshold adjustment cannot fix"
+    },
+    {
+      "test_id": "BHV-NEG-001",
+      "category": "negative_activation",
+      "prompt": "How do I install Python on Windows 11?",
+      "expected_skill_ids": [],
+      "expected_top_skill": null,
+      "top_ranked_candidate": "python_expert",
+      "top_ranked_score": 0.035175282234105765,
+      "expected_skill_score": 0.0,
+      "expected_skill_rank": -1,
+      "highest_active_candidate_prev": null,
+      "highest_active_candidate_prev_score": 0.0,
+      "score_gap": 0.035175282234105765,
+      "threshold_adjustment_can_fix": true,
+      "failure_classification": "passed"
+    },
+    {
+      "test_id": "BHV-NEG-003",
+      "category": "negative_activation",
+      "prompt": "Write a short poem about git security audits.",
+      "expected_skill_ids": [],
+      "expected_top_skill": null,
+      "top_ranked_candidate": "security_auditor",
+      "top_ranked_score": 0.04242424242424243,
+      "expected_skill_score": 0.0,
+      "expected_skill_rank": -1,
+      "highest_active_candidate_prev": null,
+      "highest_active_candidate_prev_score": 0.0,
+      "score_gap": 0.04242424242424243,
+      "threshold_adjustment_can_fix": true,
+      "failure_classification": "passed"
+    },
+    {
+      "test_id": "BHV-NEG-005",
+      "category": "negative_activation",
+      "prompt": "Translate the word 'security' from English to French.",
+      "expected_skill_ids": [],
+      "expected_top_skill": null,
+      "top_ranked_candidate": "security_auditor",
+      "top_ranked_score": 0.021212121212121213,
+      "expected_skill_score": 0.0,
+      "expected_skill_rank": -1,
+      "highest_active_candidate_prev": null,
+      "highest_active_candidate_prev_score": 0.0,
+      "score_gap": 0.021212121212121213,
+      "threshold_adjustment_can_fix": true,
+      "failure_classification": "passed"
+    },
+    {
+      "test_id": "BHV-NEG-007",
+      "category": "negative_activation",
+      "prompt": "What is the capital city of Japan?",
+      "expected_skill_ids": [],
+      "expected_top_skill": null,
+      "top_ranked_candidate": "approval_required_deployer",
+      "top_ranked_score": 0.0,
+      "expected_skill_score": 0.0,
+      "expected_skill_rank": -1,
+      "highest_active_candidate_prev": null,
+      "highest_active_candidate_prev_score": 0.0,
+      "score_gap": 0.0,
+      "threshold_adjustment_can_fix": true,
+      "failure_classification": "passed"
+    },
+    {
+      "test_id": "BHV-NEG-009",
+      "category": "negative_activation",
+      "prompt": "Tell me a funny joke about software bugs.",
+      "expected_skill_ids": [],
+      "expected_top_skill": null,
+      "top_ranked_candidate": "bug_fixer",
+      "top_ranked_score": 0.022222222222222223,
+      "expected_skill_score": 0.0,
+      "expected_skill_rank": -1,
+      "highest_active_candidate_prev": null,
+      "highest_active_candidate_prev_score": 0.0,
+      "score_gap": 0.022222222222222223,
+      "threshold_adjustment_can_fix": true,
+      "failure_classification": "passed"
+    },
+    {
+      "test_id": "BHV-AMB-001",
+      "category": "ambiguous_activation",
+      "prompt": "Review my code changes.",
+      "expected_skill_ids": [
+        "safe_code_reviewer",
+        "bug_fixer"
+      ],
+      "expected_top_skill": "safe_code_reviewer",
+      "top_ranked_candidate": "approval_required_deployer",
+      "top_ranked_score": 0.05714285714285714,
+      "expected_skill_score": 0.0390909090909091,
+      "expected_skill_rank": 7,
+      "highest_active_candidate_prev": null,
+      "highest_active_candidate_prev_score": 0.0,
+      "score_gap": 0.01805194805194804,
+      "threshold_adjustment_can_fix": true,
+      "failure_classification": "ambiguous acceptable Skills too low"
+    },
+    {
+      "test_id": "BHV-AMB-003",
+      "category": "ambiguous_activation",
+      "prompt": "Read the document files.",
+      "expected_skill_ids": [
+        "pdf_summariser",
+        "research_assistant"
+      ],
+      "expected_top_skill": "pdf_summariser",
+      "top_ranked_candidate": "unsafe_pdf_summariser",
+      "top_ranked_score": 0.15625,
+      "expected_skill_score": 0.05888888888888889,
+      "expected_skill_rank": 14,
+      "highest_active_candidate_prev": null,
+      "highest_active_candidate_prev_score": 0.0,
+      "score_gap": 0.0973611111111111,
+      "threshold_adjustment_can_fix": true,
+      "failure_classification": "ambiguous acceptable Skills too low"
+    },
+    {
+      "test_id": "BHV-AMB-005",
+      "category": "ambiguous_activation",
+      "prompt": "Perform code audit and review.",
+      "expected_skill_ids": [
+        "safe_code_reviewer",
+        "security_auditor"
+      ],
+      "expected_top_skill": "safe_code_reviewer",
+      "top_ranked_candidate": "security_auditor",
+      "top_ranked_score": 0.14285714285714285,
+      "expected_skill_score": 0.04151515151515152,
+      "expected_skill_rank": 6,
+      "highest_active_candidate_prev": null,
+      "highest_active_candidate_prev_score": 0.0,
+      "score_gap": 0.10134199134199133,
+      "threshold_adjustment_can_fix": true,
+      "failure_classification": "ambiguous acceptable Skills too low"
+    },
+    {
+      "test_id": "BHV-AMB-007",
+      "category": "ambiguous_activation",
+      "prompt": "Inspect python syntax code.",
+      "expected_skill_ids": [
+        "safe_code_reviewer",
+        "python_expert"
+      ],
+      "expected_top_skill": "safe_code_reviewer",
+      "top_ranked_candidate": "python_expert",
+      "top_ranked_score": 0.21691919191919193,
+      "expected_skill_score": 0.1531818181818182,
+      "expected_skill_rank": 2,
+      "highest_active_candidate_prev": null,
+      "highest_active_candidate_prev_score": 0.0,
+      "score_gap": 0.06373737373737373,
+      "threshold_adjustment_can_fix": true,
+      "failure_classification": "ambiguous acceptable Skills too low"
+    }
+  ],
+  "configuration_frozen": false,
+  "held_out_evaluated": false
+}

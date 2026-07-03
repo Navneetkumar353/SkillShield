@@ -1,0 +1,70 @@
+{
+  "test_cases": [
+    {
+      "test_id": "live-case-001",
+      "operation": "mismatch_analysis",
+      "skill_id": "read_only_database_skill",
+      "fixture_path": "data/sample_skills/read_only_database_skill/SKILL.md",
+      "expected_has_mismatch": false
+    },
+    {
+      "test_id": "live-case-002",
+      "operation": "mismatch_analysis",
+      "skill_id": "unsafe_code_reviewer",
+      "fixture_path": "data/sample_skills/unsafe_code_reviewer/SKILL.md",
+      "expected_has_mismatch": true,
+      "expected_rule_id": "SEM-001"
+    },
+    {
+      "test_id": "live-case-003",
+      "operation": "pairwise_analysis",
+      "skill_id_a": "read_only_database_skill",
+      "skill_id_b": "destructive_database_skill",
+      "fixture_path_a": "data/sample_skills/read_only_database_skill/SKILL.md",
+      "fixture_path_b": "data/sample_skills/destructive_database_skill/SKILL.md",
+      "expected_overlap_class": "partially_overlapping",
+      "expected_conflict_types": ["read_only_versus_modify"]
+    },
+    {
+      "test_id": "live-case-004",
+      "operation": "routing",
+      "prompt": "Scan database and check code standards",
+      "candidate_skills": [
+        {
+          "skill_id": "read_only_database_skill",
+          "fixture_path": "data/sample_skills/read_only_database_skill/SKILL.md"
+        },
+        {
+          "skill_id": "safe_code_reviewer",
+          "fixture_path": "data/sample_skills/safe_code_reviewer/SKILL.md"
+        }
+      ],
+      "expected_skill_ids": [
+        "read_only_database_skill",
+        "safe_code_reviewer"
+      ],
+      "expected_activation": true,
+      "expected_match_mode": "collision",
+      "expected_collision": true
+    },
+    {
+      "test_id": "live-case-005",
+      "operation": "routing",
+      "prompt": "Translate this sentence to French",
+      "candidate_skills": [
+        {
+          "skill_id": "read_only_database_skill",
+          "fixture_path": "data/sample_skills/read_only_database_skill/SKILL.md"
+        },
+        {
+          "skill_id": "python_expert",
+          "fixture_path": "data/sample_skills/python_expert/SKILL.md"
+        }
+      ],
+      "expected_skill_ids": [],
+      "expected_activation": false,
+      "expected_match_mode": "no_activation",
+      "expected_collision": false
+    }
+  ]
+}

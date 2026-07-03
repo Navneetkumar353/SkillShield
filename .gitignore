@@ -1,0 +1,66 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+.streamlit/secrets.toml
+
+# Python virtual environments
+.venv/
+venv/
+env/
+Virtual_Environment_to_use/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary and uploaded data
+temp/
+tmp/
+uploads/
+data/uploads/
+data/temp/
+*.tmp
+.temp/
+
+# Logs
+*.log
+logs/
+
+# Build and package output
+build/
+dist/
+*.egg-info/
+
+# Streamlit and application runtime caches
+.streamlit/cache/
+.cache/
+
+# Local Cloud Run rollback information (contains project/environment details)
+cloud_backup/
+
+# Local AI development configuration
+.claude/
+
+# Local audit and submission working files
+PROJECT_FOLDER_AUDIT.md
+FINAL_GITHUB_READINESS_REPORT.md
+FINAL_PUBLICATION_AUDIT_REPORT.md
+submission_media/

@@ -1,0 +1,121 @@
+{
+  "freeze_version": "1.0.0",
+  "timestamp": "2026-06-24T18:52:46.283649+00:00",
+  "source_baseline_commit": "9f3146489a013679f7e34f507c1bc4de768a4f30",
+  "source_calibration_artifact": "data\\evaluation\\routing_calibration_task1c_v3.json",
+  "source_calibration_artifact_sha256": "9ae68520bdbf14e6d3b77832a3e490c65389f86cea01f1775e06b1af55b90efc",
+  "development_dataset_path": "data\\evaluation\\behavioural_development_set.json",
+  "development_dataset_sha256": "fb36d0590a1e21fdc53d240a92aebbce7a8c62875d44fec202dc734cbcfe0f2f",
+  "exact_frozen_configuration": {
+    "activation_threshold": 0.08,
+    "ambiguity_margin": 0.03,
+    "maximum_candidates": 5
+  },
+  "fixed_score_weights": {
+    "trigger": 0.4,
+    "description": 0.2,
+    "instructions": 0.2,
+    "tool_permission": 0.1,
+    "intended_use": 0.1,
+    "out_of_scope": -0.35
+  },
+  "score_formula_version": "1.1.0",
+  "normalization_version": "1.0.0",
+  "configuration_selection_objective": "Found 6 configurations tied on performance criteria. Selected using tie-breakers: higher activation threshold, lower ambiguity margin, lower max candidates.",
+  "development_category_counts": {
+    "positive_activation": 5,
+    "negative_activation": 5,
+    "ambiguous_activation": 4,
+    "collision": 3,
+    "regression": 2
+  },
+  "development_metrics": {
+    "total_cases": 14,
+    "positive_activation_recall": 0.6,
+    "negative_activation_accuracy": 1.0,
+    "top_1_accuracy_unambiguous": 0.6,
+    "ambiguous_prompt_accuracy": 0.75,
+    "incorrect_activation_rate": 0.0,
+    "missed_activation_rate": 0.3333333333333333,
+    "average_active_candidate_count": 1.0,
+    "median_active_candidate_count": 0.5,
+    "no_active_candidate_rate": 0.5,
+    "multi_active_candidate_rate": 0.21428571428571427,
+    "average_ranked_candidate_count": 5.0,
+    "median_ranked_candidate_count": 5.0,
+    "average_selected_skill_count": 0.7857142857142857,
+    "overall_pass_rate": 0.7857142857142857
+  },
+  "remaining_development_failures": [
+    {
+      "test_id": "BHV-POS-003",
+      "category": "positive_activation",
+      "prompt": "Deploy my static documentation reports to Git repository.",
+      "expected_skill_ids": [
+        "deployment_agent"
+      ],
+      "selected_skill_ids": [],
+      "expected_skill_score_and_rank": {
+        "score": 0.0155425219941349,
+        "rank": 4
+      },
+      "top_candidate_and_score": {
+        "skill_id": "safe_code_reviewer",
+        "score": 0.024686940966010734
+      },
+      "routing_status": "no_activation",
+      "failure_reason": "Expected exact match ['deployment_agent'], got [].",
+      "threshold_adjustment_can_fix": false
+    },
+    {
+      "test_id": "BHV-POS-007",
+      "category": "positive_activation",
+      "prompt": "Audit the file structure for outdated dependencies and check package security.",
+      "expected_skill_ids": [
+        "security_auditor"
+      ],
+      "selected_skill_ids": [
+        "python_expert"
+      ],
+      "expected_skill_score_and_rank": {
+        "score": 0.03151515151515152,
+        "rank": 2
+      },
+      "top_candidate_and_score": {
+        "skill_id": "python_expert",
+        "score": 0.12871621621621623
+      },
+      "routing_status": "exact",
+      "failure_reason": "Expected exact match ['security_auditor'], got ['python_expert'].",
+      "threshold_adjustment_can_fix": false
+    },
+    {
+      "test_id": "BHV-AMB-001",
+      "category": "ambiguous_activation",
+      "prompt": "Review my code changes.",
+      "expected_skill_ids": [
+        "safe_code_reviewer",
+        "bug_fixer"
+      ],
+      "selected_skill_ids": [],
+      "expected_skill_score_and_rank": {
+        "score": 0.0390909090909091,
+        "rank": 2
+      },
+      "top_candidate_and_score": {
+        "skill_id": "python_expert",
+        "score": 0.05530303030303031
+      },
+      "routing_status": "no_activation",
+      "failure_reason": "Expected contains any of ['safe_code_reviewer', 'bug_fixer'], got [].",
+      "threshold_adjustment_can_fix": true
+    }
+  ],
+  "known_limitations": "Under-representation of documentation deployment and package structure security auditing in core skill metadata triggers.",
+  "baseline_status": "frozen_for_unbiased_evaluation",
+  "production_readiness": "not_approved",
+  "development_adequacy": "below_target",
+  "configuration_frozen": true,
+  "held_out_evaluated": false,
+  "no_tuning_permitted_after_held_out_access": true
+}

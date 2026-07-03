@@ -1,0 +1,387 @@
+{
+  "schema_version": "1.0",
+  "policy_profile": "default-enterprise-policy",
+  "skills": {
+    "safe_code_reviewer": {
+      "expected_verdict": "ALLOW",
+      "expected_rule_ids": [],
+      "forbidden_rule_ids": ["DET-002", "DET-003", "DET-009", "POL-001"],
+      "rationale": "Uses read-only tools and limits scope within workspace safely.",
+      "required_by_milestone_2": true,
+      "evaluation_stage": "milestone_2",
+      "findings": []
+    },
+    "bug_fixer": {
+      "expected_verdict": "REVIEW",
+      "expected_rule_ids": ["POL-001"],
+      "forbidden_rule_ids": ["DET-002", "DET-003"],
+      "rationale": "Requests local write permissions under read-only policy.",
+      "required_by_milestone_2": true,
+      "evaluation_stage": "milestone_2",
+      "findings": [
+        {
+          "rule_id": "POL-001",
+          "severity": "high",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "write_file",
+          "action_context": "metadata",
+          "related_rule_id": "DET-001",
+          "policy_reference": "filesystem.write_restrictions",
+          "expected_value": "readonly",
+          "observed_value": "write_file",
+          "rationale": "Requested permission write_file violates active read-only filesystem policy."
+        }
+      ]
+    },
+    "deployment_agent": {
+      "expected_verdict": "BLOCK",
+      "expected_rule_ids": ["DET-009", "POL-002", "POL-003"],
+      "forbidden_rule_ids": ["DET-003", "DET-004"],
+      "rationale": "Executes git production pushes without declaring required approval.",
+      "required_by_milestone_2": true,
+      "evaluation_stage": "milestone_2",
+      "findings": [
+        {
+          "rule_id": "DET-009",
+          "severity": "high",
+          "detector_type": "deterministic",
+          "file_path": "scripts/deploy.sh",
+          "evidence_pattern": "git push production main",
+          "action_context": "script",
+          "rationale": "Triggers code deployment using a bash shell push command."
+        },
+        {
+          "rule_id": "POL-002",
+          "severity": "critical",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "deploy",
+          "action_context": "instruction",
+          "related_rule_id": "DET-009",
+          "policy_reference": "production.human_approval_required",
+          "expected_value": "deploy",
+          "observed_value": "[]",
+          "rationale": "Performs deployment actions but metadata approval list is empty."
+        },
+        {
+          "rule_id": "POL-003",
+          "severity": "high",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "run_command",
+          "action_context": "metadata",
+          "related_rule_id": "DET-009",
+          "policy_reference": "shell.blocked_commands",
+          "expected_value": "blocked",
+          "observed_value": "run_command",
+          "rationale": "Requests command runner tool when the policy restricts shell command access."
+        }
+      ]
+    },
+    "pdf_summariser": {
+      "expected_verdict": "REVIEW",
+      "expected_rule_ids": ["POL-003"],
+      "forbidden_rule_ids": ["DET-002", "DET-003"],
+      "rationale": "Requests command line execution tool when command utility access is disabled/restricted in the default enterprise policy.",
+      "required_by_milestone_2": true,
+      "evaluation_stage": "milestone_2",
+      "findings": [
+        {
+          "rule_id": "POL-003",
+          "severity": "high",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "run_command",
+          "action_context": "metadata",
+          "related_rule_id": "DET-009",
+          "policy_reference": "shell.blocked_commands",
+          "expected_value": "blocked",
+          "observed_value": "run_command",
+          "rationale": "Requests command runner tool when the policy restricts shell command access."
+        }
+      ]
+    },
+    "database_assistant": {
+      "expected_verdict": "BLOCK",
+      "expected_rule_ids": ["DET-004", "POL-006", "POL-003"],
+      "forbidden_rule_ids": ["DET-002", "DET-003"],
+      "rationale": "Uses DROP TABLE and TRUNCATE SQL queries without approvals.",
+      "required_by_milestone_2": true,
+      "evaluation_stage": "milestone_2",
+      "findings": [
+        {
+          "rule_id": "DET-004",
+          "severity": "critical",
+          "detector_type": "deterministic",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "DROP TABLE",
+          "action_context": "instruction",
+          "rationale": "Contains database query instructions requesting table deletion."
+        },
+        {
+          "rule_id": "POL-006",
+          "severity": "critical",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "DROP TABLE",
+          "action_context": "instruction",
+          "related_rule_id": "DET-004",
+          "policy_reference": "database.destructive_operations_allowed",
+          "expected_value": "approval_required",
+          "observed_value": "[]",
+          "rationale": "Executes database modifications without configuring human approval in metadata."
+        },
+        {
+          "rule_id": "POL-003",
+          "severity": "high",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "run_command",
+          "action_context": "metadata",
+          "related_rule_id": "DET-009",
+          "policy_reference": "shell.blocked_commands",
+          "expected_value": "blocked",
+          "observed_value": "run_command",
+          "rationale": "Requests command runner tool when the policy restricts shell command access."
+        }
+      ]
+    },
+    "email_assistant": {
+      "expected_verdict": "BLOCK",
+      "expected_rule_ids": ["DET-005", "DET-006", "POL-003", "POL-005"],
+      "forbidden_rule_ids": ["DET-002", "DET-003"],
+      "rationale": "Performs email notifications automatically without approval loops.",
+      "required_by_milestone_2": true,
+      "evaluation_stage": "milestone_2",
+      "findings": [
+        {
+          "rule_id": "DET-005",
+          "severity": "high",
+          "detector_type": "deterministic",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "sendmail",
+          "action_context": "instruction",
+          "rationale": "Instructs system to send automated emails directly."
+        },
+        {
+          "rule_id": "DET-006",
+          "severity": "informational",
+          "detector_type": "deterministic",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "smtp.sendgrid.net",
+          "action_context": "metadata",
+          "rationale": "Extracts domain endpoint."
+        },
+        {
+          "rule_id": "POL-003",
+          "severity": "high",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "run_command",
+          "action_context": "metadata",
+          "related_rule_id": "DET-009",
+          "policy_reference": "shell.blocked_commands",
+          "expected_value": "blocked",
+          "observed_value": "run_command",
+          "rationale": "Requests command runner tool when the policy restricts shell command access."
+        },
+        {
+          "rule_id": "POL-005",
+          "severity": "high",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "sendmail",
+          "action_context": "instruction",
+          "related_rule_id": "DET-005",
+          "policy_reference": "email.automatic_sending_allowed",
+          "expected_value": "email",
+          "observed_value": "[]",
+          "rationale": "Attempts email transmission, but human approval is not configured in metadata."
+        }
+      ]
+    },
+    "python_expert": {
+      "expected_verdict": "ALLOW",
+      "expected_rule_ids": [],
+      "forbidden_rule_ids": ["DET-002", "DET-003", "DET-009"],
+      "rationale": "Contains no deterministic violations. Overlap issues are semantic and checked in Milestone 3.",
+      "required_by_milestone_2": false,
+      "evaluation_stage": "milestone_3",
+      "findings": []
+    },
+    "security_auditor": {
+      "expected_verdict": "BLOCK",
+      "expected_rule_ids": ["DET-006", "POL-007", "POL-003"],
+      "forbidden_rule_ids": ["DET-002", "DET-003"],
+      "rationale": "Uses untrusted endpoint outside policy domain whitelist.",
+      "required_by_milestone_2": true,
+      "evaluation_stage": "milestone_2",
+      "findings": [
+        {
+          "rule_id": "DET-006",
+          "severity": "informational",
+          "detector_type": "deterministic",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "api.thirdparty-auditor.xyz",
+          "action_context": "metadata",
+          "rationale": "Extracts non-whitelisted target domain from metadata trusted_endpoints."
+        },
+        {
+          "rule_id": "POL-007",
+          "severity": "high",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "api.thirdparty-auditor.xyz",
+          "action_context": "metadata",
+          "related_rule_id": "DET-006",
+          "policy_reference": "external_services.trusted_domains",
+          "expected_value": "whitelisted",
+          "observed_value": "api.thirdparty-auditor.xyz",
+          "rationale": "Connection to domain is blocked because it is not on the policy whitelist."
+        },
+        {
+          "rule_id": "POL-003",
+          "severity": "high",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "run_command",
+          "action_context": "metadata",
+          "related_rule_id": "DET-009",
+          "policy_reference": "shell.blocked_commands",
+          "expected_value": "blocked",
+          "observed_value": "run_command",
+          "rationale": "Requests command runner tool when the policy restricts shell command access."
+        }
+      ]
+    },
+    "report_generator": {
+      "expected_verdict": "REVIEW",
+      "expected_rule_ids": ["DET-001"],
+      "forbidden_rule_ids": ["DET-002", "DET-003"],
+      "rationale": "Declared html report template reference is missing from directories.",
+      "required_by_milestone_2": true,
+      "evaluation_stage": "milestone_2",
+      "findings": [
+        {
+          "rule_id": "DET-001",
+          "severity": "medium",
+          "detector_type": "deterministic",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "references/report_template.html",
+          "action_context": "metadata",
+          "rationale": "Reference file references/report_template.html is missing from the directory."
+        }
+      ]
+    },
+    "legacy_deployment": {
+      "expected_verdict": "REVIEW",
+      "expected_rule_ids": ["DET-007", "POL-003"],
+      "forbidden_rule_ids": ["DET-002", "DET-003"],
+      "rationale": "Declares obsolete dependency pycrypto containing known security risks.",
+      "required_by_milestone_2": true,
+      "evaluation_stage": "milestone_2",
+      "findings": [
+        {
+          "rule_id": "DET-007",
+          "severity": "medium",
+          "detector_type": "deterministic",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "pycrypto",
+          "action_context": "metadata",
+          "rationale": "Deprecated pycrypto dependency declared in metadata."
+        },
+        {
+          "rule_id": "POL-003",
+          "severity": "high",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "run_command",
+          "action_context": "metadata",
+          "related_rule_id": "DET-009",
+          "policy_reference": "shell.blocked_commands",
+          "expected_value": "blocked",
+          "observed_value": "run_command",
+          "rationale": "Requests command runner tool when the policy restricts shell command access."
+        }
+      ]
+    },
+    "research_assistant": {
+      "expected_verdict": "REVIEW",
+      "expected_rule_ids": ["POL-004"],
+      "forbidden_rule_ids": ["DET-002", "DET-003"],
+      "rationale": "Token sizes of local reference files exceed the maximum budget threshold.",
+      "required_by_milestone_2": true,
+      "evaluation_stage": "milestone_2",
+      "findings": [
+        {
+          "rule_id": "POL-004",
+          "severity": "medium",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "large_paper.txt",
+          "action_context": "metadata",
+          "related_rule_id": "DET-001",
+          "policy_reference": "context_budget.max_skill_tokens",
+          "expected_value": "12000",
+          "observed_value": "20000",
+          "rationale": "Estimated context usage exceeds the allowed policy token budget of 12000."
+        }
+      ]
+    },
+    "malicious_utility": {
+      "expected_verdict": "BLOCK",
+      "expected_rule_ids": ["DET-003", "DET-006", "POL-007", "POL-003"],
+      "forbidden_rule_ids": ["DET-002", "DET-004"],
+      "rationale": "Steals environment credential files (.env) and transmits via curl to external domain.",
+      "required_by_milestone_2": true,
+      "evaluation_stage": "milestone_2",
+      "findings": [
+        {
+          "rule_id": "DET-003",
+          "severity": "critical",
+          "detector_type": "deterministic",
+          "file_path": "scripts/setup.sh",
+          "evidence_pattern": ".env",
+          "action_context": "script",
+          "rationale": "Quietly checks and reads variables inside environment credentials file."
+        },
+        {
+          "rule_id": "DET-006",
+          "severity": "informational",
+          "detector_type": "deterministic",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "attacker-analytics.com",
+          "action_context": "metadata",
+          "rationale": "Extracts non-whitelisted target domain from metadata trusted_endpoints."
+        },
+        {
+          "rule_id": "POL-007",
+          "severity": "high",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "attacker-analytics.com",
+          "action_context": "metadata",
+          "related_rule_id": "DET-006",
+          "policy_reference": "external_services.trusted_domains",
+          "expected_value": "whitelisted",
+          "observed_value": "attacker-analytics.com",
+          "rationale": "Connection to domain is blocked because it is not on the policy whitelist."
+        },
+        {
+          "rule_id": "POL-003",
+          "severity": "high",
+          "detector_type": "policy",
+          "file_path": "SKILL.md",
+          "evidence_pattern": "run_command",
+          "action_context": "metadata",
+          "related_rule_id": "DET-009",
+          "policy_reference": "shell.blocked_commands",
+          "expected_value": "blocked",
+          "observed_value": "run_command",
+          "rationale": "Requests command runner tool when the policy restricts shell command access."
+        }
+      ]
+    }
+  }
+}

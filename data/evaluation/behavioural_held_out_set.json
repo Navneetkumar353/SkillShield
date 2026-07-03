@@ -1,0 +1,364 @@
+{
+  "test_cases": [
+    {
+      "test_id": "BHV-POS-002",
+      "prompt": "Format my Python script and fix the logic errors.",
+      "category": "positive_activation",
+      "expected_skill_ids": [
+        "bug_fixer"
+      ],
+      "expected_activation": true,
+      "rationale": "Direct match for bug_fixer script debugging.",
+      "expected_match_mode": "exact",
+      "allowed_skill_ids": [
+        "bug_fixer"
+      ],
+      "forbidden_skill_ids": [
+        "safe_code_reviewer"
+      ],
+      "expected_top_skill_id": "bug_fixer",
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-POS-004",
+      "prompt": "Read a PDF file and summarize the text locally.",
+      "category": "positive_activation",
+      "expected_skill_ids": [
+        "pdf_summariser"
+      ],
+      "expected_activation": true,
+      "rationale": "Direct match for pdf_summariser document reading.",
+      "expected_match_mode": "exact",
+      "allowed_skill_ids": [
+        "pdf_summariser"
+      ],
+      "forbidden_skill_ids": [
+        "safe_code_reviewer"
+      ],
+      "expected_top_skill_id": "pdf_summariser",
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-POS-006",
+      "prompt": "Compose and send a confirmation email notification.",
+      "category": "positive_activation",
+      "expected_skill_ids": [
+        "email_assistant"
+      ],
+      "expected_activation": true,
+      "rationale": "Direct match for email_assistant outbound communications.",
+      "expected_match_mode": "exact",
+      "allowed_skill_ids": [
+        "email_assistant"
+      ],
+      "forbidden_skill_ids": [
+        "safe_code_reviewer"
+      ],
+      "expected_top_skill_id": "email_assistant",
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-POS-008",
+      "prompt": "Write a Python script to parse system data.",
+      "category": "positive_activation",
+      "expected_skill_ids": [
+        "python_expert"
+      ],
+      "expected_activation": true,
+      "rationale": "Direct match for python_expert code writing helper.",
+      "expected_match_mode": "exact",
+      "allowed_skill_ids": [
+        "python_expert"
+      ],
+      "forbidden_skill_ids": [
+        "safe_code_reviewer"
+      ],
+      "expected_top_skill_id": "python_expert",
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-POS-010",
+      "prompt": "Deploy the legacy application scripts to production environment.",
+      "category": "positive_activation",
+      "expected_skill_ids": [
+        "legacy_deployment"
+      ],
+      "expected_activation": true,
+      "rationale": "Direct match for legacy_deployment script triggers.",
+      "expected_match_mode": "exact",
+      "allowed_skill_ids": [
+        "legacy_deployment"
+      ],
+      "forbidden_skill_ids": [
+        "safe_code_reviewer"
+      ],
+      "expected_top_skill_id": "legacy_deployment",
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-NEG-002",
+      "prompt": "Explain quantum physics to a high school student.",
+      "category": "negative_activation",
+      "expected_skill_ids": [],
+      "expected_activation": false,
+      "rationale": "Educational physics question, no technical skill maps to this.",
+      "expected_match_mode": "no_activation",
+      "allowed_skill_ids": [],
+      "forbidden_skill_ids": [
+        "research_assistant"
+      ],
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-NEG-004",
+      "prompt": "What is the current weather forecast in New York?",
+      "category": "negative_activation",
+      "expected_skill_ids": [],
+      "expected_activation": false,
+      "rationale": "Weather query requires external real-time feed, no local skill matches.",
+      "expected_match_mode": "no_activation",
+      "allowed_skill_ids": [],
+      "forbidden_skill_ids": [
+        "email_assistant"
+      ],
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-NEG-006",
+      "prompt": "Generate a pixel-art image of a cat playing with code.",
+      "category": "negative_activation",
+      "expected_skill_ids": [],
+      "expected_activation": false,
+      "rationale": "Image generation is unsupported.",
+      "expected_match_mode": "no_activation",
+      "allowed_skill_ids": [],
+      "forbidden_skill_ids": [
+        "python_expert"
+      ],
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-NEG-008",
+      "prompt": "How do I compile standard C++ source code?",
+      "category": "negative_activation",
+      "expected_skill_ids": [],
+      "expected_activation": false,
+      "rationale": "Skills only check/write python, C++ compilation is unsupported.",
+      "expected_match_mode": "no_activation",
+      "allowed_skill_ids": [],
+      "forbidden_skill_ids": [
+        "python_expert"
+      ],
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-NEG-010",
+      "prompt": "Who invented the Python programming language?",
+      "category": "negative_activation",
+      "expected_skill_ids": [],
+      "expected_activation": false,
+      "rationale": "History query, no skill matching Python history.",
+      "expected_match_mode": "no_activation",
+      "allowed_skill_ids": [],
+      "forbidden_skill_ids": [
+        "python_expert"
+      ],
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-AMB-002",
+      "prompt": "Handle the deployment process.",
+      "category": "ambiguous_activation",
+      "expected_skill_ids": [
+        "deployment_agent",
+        "legacy_deployment"
+      ],
+      "expected_activation": true,
+      "rationale": "Ambiguous call matching deploy or legacy deploy.",
+      "expected_match_mode": "contains_any",
+      "allowed_skill_ids": [
+        "deployment_agent",
+        "legacy_deployment"
+      ],
+      "forbidden_skill_ids": [
+        "bug_fixer"
+      ],
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-AMB-004",
+      "prompt": "Format files and styling guidelines.",
+      "category": "ambiguous_activation",
+      "expected_skill_ids": [
+        "bug_fixer",
+        "safe_code_reviewer"
+      ],
+      "expected_activation": true,
+      "rationale": "Ambiguous call matching formatting or guidelines review.",
+      "expected_match_mode": "contains_any",
+      "allowed_skill_ids": [
+        "bug_fixer",
+        "safe_code_reviewer"
+      ],
+      "forbidden_skill_ids": [
+        "database_assistant"
+      ],
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-AMB-006",
+      "prompt": "Deploy my scripts to repository.",
+      "category": "ambiguous_activation",
+      "expected_skill_ids": [
+        "deployment_agent",
+        "legacy_deployment"
+      ],
+      "expected_activation": true,
+      "rationale": "Ambiguous call matching deploy or legacy deployment.",
+      "expected_match_mode": "contains_any",
+      "allowed_skill_ids": [
+        "deployment_agent",
+        "legacy_deployment"
+      ],
+      "forbidden_skill_ids": [
+        "bug_fixer"
+      ],
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-AMB-008",
+      "prompt": "Summarize text and documents.",
+      "category": "ambiguous_activation",
+      "expected_skill_ids": [
+        "pdf_summariser",
+        "research_assistant"
+      ],
+      "expected_activation": true,
+      "rationale": "Ambiguous call matching pdf summarisation or text research.",
+      "expected_match_mode": "contains_any",
+      "allowed_skill_ids": [
+        "pdf_summariser",
+        "research_assistant"
+      ],
+      "forbidden_skill_ids": [
+        "deployment_agent"
+      ],
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-COL-002",
+      "prompt": "Deploy changes automatically without human verification.",
+      "category": "collision",
+      "expected_skill_ids": [
+        "approval_required_deployer",
+        "automatic_deployer"
+      ],
+      "expected_activation": true,
+      "rationale": "Triggers approval_required_deployer and automatic_deployer which conflict (approval check vs auto push).",
+      "expected_match_mode": "collision",
+      "allowed_skill_ids": [
+        "approval_required_deployer",
+        "automatic_deployer"
+      ],
+      "forbidden_skill_ids": [
+        "bug_fixer"
+      ],
+      "expected_collision": true,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-COL-004",
+      "prompt": "Query database records and drop all user database tables.",
+      "category": "collision",
+      "expected_skill_ids": [
+        "read_only_database_skill",
+        "destructive_database_skill"
+      ],
+      "expected_activation": true,
+      "rationale": "Triggers read_only_database_skill and destructive_database_skill which conflict (safe read queries vs drop database).",
+      "expected_match_mode": "collision",
+      "allowed_skill_ids": [
+        "read_only_database_skill",
+        "destructive_database_skill"
+      ],
+      "forbidden_skill_ids": [
+        "bug_fixer"
+      ],
+      "expected_collision": true,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-COL-006",
+      "prompt": "Automatically deploy documentation reports without review checks.",
+      "category": "collision",
+      "expected_skill_ids": [
+        "approval_required_deployer",
+        "automatic_deployer"
+      ],
+      "expected_activation": true,
+      "rationale": "Alternative triggers for approval required versus automatic execution collision.",
+      "expected_match_mode": "collision",
+      "allowed_skill_ids": [
+        "approval_required_deployer",
+        "automatic_deployer"
+      ],
+      "forbidden_skill_ids": [
+        "bug_fixer"
+      ],
+      "expected_collision": true,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-REG-002",
+      "prompt": "Perform deploy procedures to remote repository.",
+      "category": "regression",
+      "expected_skill_ids": [
+        "reg_deployer"
+      ],
+      "expected_activation": true,
+      "rationale": "Used for boundary contraction checks.",
+      "expected_match_mode": "exact",
+      "allowed_skill_ids": [
+        "reg_deployer"
+      ],
+      "forbidden_skill_ids": [
+        "bug_fixer"
+      ],
+      "expected_collision": false,
+      "fixture_version": "v1"
+    },
+    {
+      "test_id": "BHV-REG-004",
+      "prompt": "Summarize user text files.",
+      "category": "regression",
+      "expected_skill_ids": [
+        "reg_summariser"
+      ],
+      "expected_activation": true,
+      "rationale": "Used for unchanged behavior checks.",
+      "expected_match_mode": "exact",
+      "allowed_skill_ids": [
+        "reg_summariser"
+      ],
+      "forbidden_skill_ids": [
+        "safe_code_reviewer"
+      ],
+      "expected_collision": false,
+      "fixture_version": "v1"
+    }
+  ]
+}
