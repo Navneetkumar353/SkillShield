@@ -185,7 +185,9 @@ Gemini is **never required**. Deterministic scanning, policy evaluation, SkillGr
 
 ## Unified Public Deployment
 
-SkillShield runs as **one unified public Cloud Run service** that supports both scan modes from the same container image:
+> **Hosted demo status:** The public Cloud Run demo was decommissioned after the competition to avoid ongoing Google Cloud billing. The project remains fully reproducible locally using the included [Docker setup](#docker) and [demo packages](#live-demo-packages).
+
+SkillShield is designed to run as a single unified service supporting both scan modes from the same container image:
 
 - **Semantic analysis OFF (default)** — every scan runs the full deterministic scanner, policy engine, SkillGraph (shared-tool edges), context-budget analysis, and behavioural evaluation. No external LLM provider is ever contacted in this mode.
 - **Semantic analysis ON (explicit opt-in)** — the user enables "Enable Semantic Scans" in the sidebar and selects a per-scan call budget before pressing **Run Security Scan**. Deterministic and policy analysis still run first; Gemini then adds advisory semantic findings that cannot alter the deterministic risk score or independently issue a BLOCK.
@@ -387,8 +389,8 @@ All screenshots were captured from the live unified deployment.
 
 ## Links and Media
 
-- **Live application (unified service — deterministic by default, optional semantic mode):** https://skillshield-service-383529450218.asia-south1.run.app/
-- **Demo packages and walkthrough:** [demo/README.md](demo/README.md)
+- **Hosted demo (Decommissioned):** `https://skillshield-service-383529450218.asia-south1.run.app/` *(The public Cloud Run demo was decommissioned after the competition to avoid ongoing Google Cloud billing. The project remains fully reproducible locally using the included [Docker setup](#docker) and [demo packages](#live-demo-packages)).*
+- **Demo packages and walkthrough:** [demo/README.md](demo/README.md) (`demo/deterministic/mixed_security_demo.zip` & `demo/semantic/unsafe-code-reviewer.zip`)
 
 See also [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/SECURITY_AND_EVALUATION.md](docs/SECURITY_AND_EVALUATION.md).
 
